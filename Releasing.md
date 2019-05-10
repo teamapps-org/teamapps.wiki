@@ -1,0 +1,17 @@
+```bash
+# check if build works
+mvn clean install
+
+# execute release plugin
+mvn release:prepare
+mvn release:perform # might take a while!
+
+# If all went right, the artifacts should be deployed on sonatypes "staging" repository.
+# check https://oss.sonatype.org/
+
+# If everything looks good, move from "staging" to "release" repository.
+cd target/checkout
+mvn nexus-staging:release
+
+# check https://oss.sonatype.org/
+```
