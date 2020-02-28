@@ -15,3 +15,8 @@ mvn nexus-staging:release
 
 # check https://oss.sonatype.org/
 ```
+
+```bash
+# short version
+mvn -P javadoc-jar,sources-jar,license-handling,release release:prepare release:perform && cd target/checkout && mvn nexus-staging:release
+```
