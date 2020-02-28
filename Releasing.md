@@ -1,9 +1,10 @@
+## Release TeamApps
 ```bash
 # check if build works
 mvn clean install
 
 # execute release plugin
-mvn release:prepare
+mvn -P javadoc-jar,sources-jar,license-handling,release release:prepare
 mvn release:perform # might take a while!
 
 # If all went right, the artifacts should be deployed on sonatypes "staging" repository.
@@ -16,7 +17,7 @@ mvn nexus-staging:release
 # check https://oss.sonatype.org/
 ```
 
+## Release TeamApps - short version
 ```bash
-# short version
-mvn -P javadoc-jar,sources-jar,license-handling,release release:prepare release:perform && cd target/checkout && mvn nexus-staging:release
+mvn -P javadoc-jar,sources-jar,license-handling,release release:prepare release:perform && cd target/checkout && mvn -P release nexus-staging:release
 ```
